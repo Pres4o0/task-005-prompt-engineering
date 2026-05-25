@@ -1,0 +1,15 @@
+{
+  "name": "content-pipeline",
+  "version": "1.0.0",
+  "description": "Multi-Stage Content Generation Pipeline — generates SEO-optimized 1200-word blog posts via prompt chaining with the DeepSeek API",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "chalk": "^5.4.1",
+    "dotenv": "^16.4.7",
+    "openai": "^4.77.0"
+  }
+}
