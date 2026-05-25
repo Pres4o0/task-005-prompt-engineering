@@ -1,0 +1,15 @@
+{
+  "name": "code-reviewer",
+  "version": "1.0.0",
+  "description": "CLI tool that reviews JavaScript files using DeepSeek AI and outputs a color-coded structured review",
+  "main": "reviewer.js",
+  "type": "module",
+  "scripts": {
+    "start": "node reviewer.js"
+  },
+  "dependencies": {
+    "chalk": "^5.4.1",
+    "dotenv": "^16.4.7",
+    "openai": "^4.77.0"
+  }
+}

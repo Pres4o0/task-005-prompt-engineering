@@ -16,6 +16,8 @@ Create a `.env` file in the project root with your DeepSeek API key:
 DEEPSEEK_API_KEY=sk-your-key-here
 ```
 
+> **Security:** `.env` is gitignored. Never commit real API keys. Use `.env.example` as a template.
+
 ## Usage
 
 ```bash
@@ -23,6 +25,66 @@ node index.js menus/chinar.txt
 ```
 
 Output is written to `output/chinar.json`.
+
+## Sample Input/Output
+
+### Input (`menus/chinar.txt` — Bulgarian restaurant menu)
+
+```
+САЛАТА 250 гр.
+Зелена салата с дресинг от горчица и балсамико
+EUR: 5.00 | BGN: 9.80
+
+СУПА
+Супа от тиква с кокосово мляко
+EUR: 4.50 | BGN: 8.80
+
+ОСНОВНО
+Ризото с аспержи и кладница
+EUR: 5.00 | BGN: 9.80
+
+Пиле със сос от маслини
+EUR: 8.00 | BGN: 15.00
+```
+
+### Output (`output/chinar.json` — 10 extracted items)
+
+```json
+{
+  "source": "chinar.txt",
+  "total_items": 10,
+  "created_at": "2026-05-23T18:00:21.296Z",
+  "items": [
+    {
+      "name": "Зелена салата с дресинг от горчица и балсамико",
+      "category": "salad",
+      "price": 5.0,
+      "currency": "EUR",
+      "allergens": ["mustard", "sulfites"],
+      "is_vegetarian": true,
+      "en_translation": "Green salad with mustard and balsamic dressing"
+    },
+    {
+      "name": "Ризото с аспержи и кладница",
+      "category": "main",
+      "price": 5.0,
+      "currency": "EUR",
+      "allergens": ["dairy", "gluten"],
+      "is_vegetarian": true,
+      "en_translation": "Risotto with asparagus and oyster mushroom"
+    },
+    {
+      "name": "Пиле със сос от маслини",
+      "category": "main",
+      "price": 8.0,
+      "currency": "EUR",
+      "allergens": [],
+      "is_vegetarian": false,
+      "en_translation": "Chicken with olive sauce"
+    }
+  ]
+}
+```
 
 ## Prompt Iterations
 
@@ -71,6 +133,8 @@ menu-analizer/
 ├── menus/
 │   ├── chinar.txt         # Bulgarian menu (example input)
 │   └── sample.txt         # English menu (example input)
-└── output/
-    └── chinar.json        # Parsed output
+├── output/
+│   └── chinar.json        # Parsed sample output
+├── .env.example           # API key template (never commit real keys)
+└── .gitignore             # Ignores .env, node_modules/
 ```
